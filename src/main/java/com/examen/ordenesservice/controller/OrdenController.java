@@ -79,4 +79,9 @@ public class OrdenController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/usuarios/{userId}")
+    public ResponseEntity<List<Orden>> porUsuario(@PathVariable Long userId) {
+        return ResponseEntity.ok(ordenRepository.findByUserId(userId));
+    }
 }
